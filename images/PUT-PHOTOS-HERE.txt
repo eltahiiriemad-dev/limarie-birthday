@@ -1,0 +1,5 @@
+Put your photos in this folder with these names (.jpg / .jpeg / .png / .webp):
+memory1..memory5   -> gallery (the day we met, first date, first kiss, wedding, home)
+surprise1..surprise5 -> surprise tilted photos
+photo1, photo2     -> inside the letter
+photo3, photo4, photo5 -> last page
