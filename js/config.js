@@ -60,8 +60,6 @@ window.CONFIG = {
     subject: "Limarie's photobooth strip",
     kicker: "for limarie",
     title: ["4 poses", "1 song", "2 cities"],
-    start: "take my photos",       // button she presses when she is ready
-    startHint: "press the button when you are ready \u2665",
     allow: "allow your camera, then smile \u2665",
     ready: "get ready...",
     poses: [                       // one line per picture (heart: true shows a little dashed heart to copy)

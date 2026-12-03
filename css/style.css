@@ -308,4 +308,3 @@ transition:transform 1.4s cubic-bezier(.65,0,.25,1),opacity 1.2s var(--ease)}
  .dash i{width:clamp(36px,4vw,56px)}
  .bact{justify-items:start}
 }
-

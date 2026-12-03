@@ -134,7 +134,7 @@ var bSlots=[],bDash=[],HP='M50 82C12 56 4 36 14 22 23 9 42 11 50 28 58 11 77 9 8
   s.innerHTML='<canvas width="'+BW+'" height="'+BH+'"></canvas><span class="idx">'+(i+1)+'/4</span><svg class="hh" viewBox="0 0 100 90"><path d="'+HP+'"/></svg><b class="num"></b><i class="flash"></i>';
   rows.appendChild(s);bSlots.push(s);var d=document.createElement('i');$('dash').appendChild(d);bDash.push(d)}
  $('b-k').textContent=B.kicker;$('b-t').innerHTML=B.title.map(function(t){return '<span>'+t+'</span>'}).join('');
- $('b-save').textContent=B.save;$('b-go').textContent=B.button;$('b-cam').textContent=B.camBtn;$('b-start').textContent=B.start;
+ $('b-save').textContent=B.save;$('b-go').textContent=B.button;$('b-cam').textContent=B.camBtn;
  var dt=new Date();$('sfoot').innerHTML='<b>'+C.name.toLowerCase()+'</b><span>'+dt.getDate()+' . '+(dt.getMonth()+1)+' . '+dt.getFullYear()+'</span>'})();
 function bCtx(i){return bSlots[i].querySelector('canvas').getContext('2d')}
 function bFrame(ctx){var vw=bVid.videoWidth,vh=bVid.videoHeight;if(!vw)return;var tr=BW/BH,sr=vw/vh,sx=0,sy=0,sw=vw,sh=vh;
@@ -153,7 +153,7 @@ function bPose(t){var p=$('pose');p.classList.remove('in');setTimeout(function()
 function bReset(){bStop();bBlobs=[];bStrip=null;bFail=false;$('strip').classList.remove('done');
  bSlots.forEach(function(s){s.className='slot';s.querySelector('canvas').getContext('2d').clearRect(0,0,BW,BH);s.querySelector('.num').textContent=''});
  bDash.forEach(function(d){d.className=''});$('pose').classList.remove('in');$('pose').textContent='';$('bst').textContent='';$('bst').className='';
- ['b-save','b-go','b-cam','b-start'].forEach(function(i){$(i).classList.remove('show')})}
+ ['b-save','b-go','b-cam'].forEach(function(i){$(i).classList.remove('show')})}
 (function liveLoop(){if(bLive>=0&&cur==='booth')bFrame(bCtx(bLive));requestAnimationFrame(liveLoop)})();
 async function bRun(my){var ok=function(){return my===bTok&&cur==='booth'};
  $('bst').textContent=B.allow;
@@ -193,10 +193,9 @@ async function bSend(){if(bSending||!bStrip)return;bSending=true;bFail=false;var
  bSending=false;if(done){st.textContent=B.sent}else{bFail=true;st.textContent=B.fail;st.className='err'}}
 $('bst').addEventListener('click',function(){if(bFail)bSend()});
 $('b-save').onclick=function(){if(!bStrip)return;var a=document.createElement('a');a.href=URL.createObjectURL(bStrip);a.download='limarie-photobooth.jpg';document.body.appendChild(a);a.click();a.remove()};
-function bStart(){var my=++bTok;bReset();bRun(my)}
-$('b-cam').onclick=bStart;$('b-start').onclick=bStart;
+$('b-cam').onclick=function(){hooks.booth()};
 $('b-go').onclick=function(){bStop();show('cake')};
-hooks.booth=function(){++bTok;bReset();$('bst').textContent=B.startHint;$('b-start').classList.add('show')};
+hooks.booth=function(){var my=++bTok;bReset();bRun(my)};
 
 /* ---------- 4. Letter (one page at a time) ---------- */
 var L=C.letter,pages=L.items.concat([{sign:true}]),idx=0,tok=0,skipT=false,typing=false;
