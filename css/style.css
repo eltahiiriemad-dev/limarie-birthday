@@ -239,7 +239,9 @@ transition:transform 1.4s cubic-bezier(.65,0,.25,1),opacity 1.2s var(--ease)}
 
 /* meet page v2: maps are the pictures, photos are the pins */
 .mph{position:relative;overflow:hidden;background:linear-gradient(135deg,#dfe8dc,#f1ead9 50%,#d7e3ea);display:block}
-.mph iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;filter:grayscale(.35) contrast(1.05) saturate(1.1)}
+.mtl{position:absolute;left:50%;top:50%;aspect-ratio:1;pointer-events:none;filter:grayscale(.35) contrast(1.05) saturate(1.1)}
+.mtl img{position:absolute;width:20.2%;height:20.2%;display:block;user-select:none}
+.mcr{position:absolute;right:3px;bottom:2px;z-index:1;font:400 .5rem var(--sans);color:#0009;background:#ffffffb0;padding:0 3px;border-radius:2px;pointer-events:none}
 .mav{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-112%);border-radius:50%;border:3px solid #fff;background:#f4e6e9 center/cover;display:grid;place-items:center;box-shadow:0 6px 14px #0007;z-index:2}
 .mav::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-7px;border:7px solid transparent;border-top:11px solid #fff;border-bottom:0}
 .mav svg{width:46%;fill:#e8445f}.mav.has svg{display:none}
@@ -306,3 +308,4 @@ transition:transform 1.4s cubic-bezier(.65,0,.25,1),opacity 1.2s var(--ease)}
  .dash i{width:clamp(36px,4vw,56px)}
  .bact{justify-items:start}
 }
+
